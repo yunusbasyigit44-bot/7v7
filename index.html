@@ -77,7 +77,7 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 .sev{display:inline-block;font-weight:700;font-size:14px;border-radius:5px;padding:2px 9px}.s0{background:#bfe8cd;color:#0a4324}.s1{background:#ffe08a;color:#453200}.s2{background:#ffc0b5;color:#741306}
 </style>
 <header class="top"><div class="wrap"><button class="logo" data-go="maclar" aria-label="7v7, ana sayfa"><span>7<b>v</b>7</span><small>Türkiye'nin amatör futbol ağı</small></button><button class="pri" data-go="yeni">Maç kur</button></div></header>
-<main id="app"><div class="hero"><div class="wrap"><h1>Futbol varsa 7v7 var</h1><p class="mut">Maçlar yükleniyor…</p></div></div></main>
+<main id="app"><div class="hero"><div class="wrap"><h1>Halı saha ruhu burada</h1><p class="mut">Maçlar yükleniyor…</p></div></div></main>
 <nav class="tab" aria-label="Ana menü"><div id="nav"></div></nav><div id="ov"><div id="sheet" role="dialog" aria-modal="true" tabindex="-1"></div></div><div id="toast" role="status"></div>
 <script>
 {
@@ -108,7 +108,9 @@ const avg=a=>{a=a.filter(x=>x.s);return a.length?`<span class="av">★ ${(a.redu
 const rated=n=>Object.values(S.m).flatMap(o=>(o.rt||[]).filter(r=>r.k===n));
 const stars=k=>`<span class="st" role="group" aria-label="Yıldız ver">${[1,2,3,4,5].map(i=>`<button type="button" data-act="star" data-k="${esc(k)}" data-v="${i}" class="${(D['star-'+k]||0)>=i?'y':''}" aria-label="${i} yıldız" aria-pressed="${D['star-'+k]===i}">${(D['star-'+k]||0)>=i?'★':'☆'}</button>`).join('')}</span>`;
 const SEED=[];
-const HAKEM=[],TEKLIF=[];let hedefH='';
+const HAKEM=[],TEKLIF=[];let hedefH='';const SURUM='e85de730';let sonBak=Date.now();
+const surumBak=async()=>{if(document.hidden||Date.now()-sonBak<6e4||location.protocol!=='https:')return;sonBak=Date.now();try{const x=await(await fetch('./surum.txt',{cache:'no-store'})).text();if(/^[0-9a-f]{8}$/.test(x)&&x!==SURUM&&!D.sh&&!kirli&&!isliyor&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!['yeni','sahaekle'].includes(view)&&S.me)location.reload()}catch(e){}};
+document.addEventListener('visibilitychange',surumBak);setInterval(surumBak,3e5);
 const FREE=[];
 const KEY='7v7-veri';let S={me:null,m:{},own:[],free:null,cm:{},ph:{},bad:{},fy:{},ek:[],hk:null,hid:{},ekip:[],ar:[],rak:[],tek:{},dost:[],gelen:[],giden:[],yer:{il:'İstanbul',ilce:'Bağcılar'}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -375,7 +377,7 @@ const cal=A=>{const W=week(fil.w),f=(d,o)=>d.toLocaleDateString('tr-TR',o),t=iso
  <div class="days">${W.map(d=>{const k=iso(d),M=A.filter(m=>m.date===k);return`<button data-gun="${k}" class="${fil.gun===k?'on':''} ${k===t?'bg':''}" ${k<EN()?'disabled':''} aria-pressed="${fil.gun===k}" aria-label="${f(d,{day:'numeric',month:'long',weekday:'long'})}, ${M.length} maç">${f(d,{weekday:'short'})}<b>${d.getDate()}</b><i class="${M.length?(M.some(m=>!past(m))?'d':'p'):''}"></i></button>`}).join('')}</div>
  </div>`};
 function vMac(){const A=all().filter(m=>inY(sh(m.sid))&&m.date>=EN()),C=A.filter(m=>!fil.ben||m.sahip!==false||m.ps.some(p=>p.me)),W=week(fil.w).map(iso),R=C.filter(m=>fil.gun?m.date===fil.gun:W.includes(m.date)).filter(m=>!fil.sid||m.sid===fil.sid),L=R.filter(m=>!past(m)&&(!fil.pos||(fil.pos==='Hakem'?m.ref.want&&!m.ref.n:miss(m)&&(m.want===fil.pos||!m.want)))),O=R.filter(past).reverse(),nf=[fil.pos,fil.sid,fil.ben].filter(Boolean).length;
- return`<div class="hero"><div class="wrap"><h1>Futbol varsa 7v7 var</h1><div class="hrow" style="margin-top:12px">${bolge('yer')}<button class="bolge" data-sh="filtre">Filtre${nf?' ('+nf+')':''}</button></div>${cal(C)}</div></div>
+ return`<div class="hero"><div class="wrap"><h1>Halı saha ruhu burada</h1><div class="hrow" style="margin-top:12px">${bolge('yer')}<button class="bolge" data-sh="filtre">Filtre${nf?' ('+nf+')':''}</button></div>${cal(C)}</div></div>
  <div class="wrap" style="padding-block:6px 24px">${yuklu()?'':'<button class="pri tam" data-act="kur" style="margin:12px 0 6px">Telefonuna yükle</button>'}${mr('Rakip bul','Takımın hazırsa karşına takım bul','data-go="rakip"')}${L.map(card).join('')}${!L.length?`<p style="padding:22px 0">Bu tarihte ${fil.w||fil.gun?'':'yaklaşan '}maç yok. <button class="lnk" data-go="yeni">Maç kur</button></p>`:''}${fil.w||fil.gun?'<button class="lnk" data-act="bugun">Bu haftaya dön</button>':''}${O.length?`<details class="oyn" ${!L.length?'open':''}><summary>Oynanan maçlar (${O.length})</summary>${O.map(card).join('')}</details>`:''}</div>`}
 const gunT=m=>when(m).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+', '+m.t.replace(':','.');
 const mtxt=m=>{const P=place(m),t=T=>P.filter(x=>x.T===T&&x.pl).map(x=>x.pl.n+(m.cap[T]===x.pl.n?' (C)':'')).join('\n'),Y=yedL(m);return`${gunT(m)}\n\n${tn(m,0)}\n${t(0)}\n\n${tn(m,1)}\n${t(1)}${Y.length?'\n\nYedekler: '+Y.map(p=>p.n).join(', '):''}${miss(m)?'\n\n'+miss(m)+' kişi eksik':''}`};
