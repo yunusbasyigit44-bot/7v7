@@ -108,8 +108,9 @@ const avg=a=>{a=a.filter(x=>x.s);return a.length?`<span class="av">★ ${(a.redu
 const rated=n=>Object.values(S.m).flatMap(o=>(o.rt||[]).filter(r=>r.k===n));
 const stars=k=>`<span class="st" role="group" aria-label="Yıldız ver">${[1,2,3,4,5].map(i=>`<button type="button" data-act="star" data-k="${esc(k)}" data-v="${i}" class="${(D['star-'+k]||0)>=i?'y':''}" aria-label="${i} yıldız" aria-pressed="${D['star-'+k]===i}">${(D['star-'+k]||0)>=i?'★':'☆'}</button>`).join('')}</span>`;
 const SEED=[];
-const HAKEM=[],TEKLIF=[];let hedefH='';const SURUM='e85de730';let sonBak=Date.now();
-const surumBak=async()=>{if(document.hidden||Date.now()-sonBak<6e4||location.protocol!=='https:')return;sonBak=Date.now();try{const x=await(await fetch('./surum.txt',{cache:'no-store'})).text();if(/^[0-9a-f]{8}$/.test(x)&&x!==SURUM&&!D.sh&&!kirli&&!isliyor&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!['yeni','sahaekle'].includes(view)&&S.me)location.reload()}catch(e){}};
+const HAKEM=[],TEKLIF=[];let hedefH='';const SURUM='4a8dd7a8';let sonBak=Date.now();
+const surumBak=async()=>{if(document.hidden||Date.now()-sonBak<6e4||location.protocol!=='https:')return;sonBak=Date.now();try{const x=await(await fetch('./surum.txt',{cache:'no-store'})).text();if(/^[0-9a-f]{8}$/.test(x)&&x!==SURUM&&!D.sh&&!kirli&&!isliyor&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!['yeni','sahaekle'].includes(view)&&S.me){try{sessionStorage.setItem('7v7-yeni','1')}catch(e){}location.reload()}}catch(e){}};
+setTimeout(()=>{try{if(sessionStorage.getItem('7v7-yeni')){sessionStorage.removeItem('7v7-yeni');toast('7v7 güncellendi, son sürümdesin.')}}catch(e){}},1200);
 document.addEventListener('visibilitychange',surumBak);setInterval(surumBak,3e5);
 const FREE=[];
 const KEY='7v7-veri';let S={me:null,m:{},own:[],free:null,cm:{},ph:{},bad:{},fy:{},ek:[],hk:null,hid:{},ekip:[],ar:[],rak:[],tek:{},dost:[],gelen:[],giden:[],yer:{il:'İstanbul',ilce:'Bağcılar'}};
